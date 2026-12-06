@@ -36,7 +36,7 @@ export const cover: CoverData = {
   authors: 'Edgar Alan Emmanuel B. Tiamzon III',
   course: 'HUME 100 · Section X2',
   institution: 'University of the Philippines Los Baños',
-  date: '25 November 2026',
+  date: 'Early December 2026',
   photo: ph(
     'cover-canopy',
     MSG_43,
@@ -82,7 +82,7 @@ export const pages: JournalPageData[] = [
       ),
     ],
     paragraphs: [
-      'On 25 November 2026 I spent the late morning at the Makiling Botanical Garden, inside the Mount Makiling Forest Reserve on the UPLB campus, for our HUME 100 experiential learning activity.',
+      'Early this December, I spent a late morning at the Makiling Botanical Garden, inside the Mount Makiling Forest Reserve on the UPLB campus, for our HUME 100 experiential learning activity.',
       'I kept my record in photographs. Going back through them afterward is what let me connect what I saw on the trail with what we discussed in class.',
     ],
     fieldNote: '11:41 a.m. — first stop, the map',
