@@ -125,13 +125,6 @@
   font-size: 0.6em;
 }
 
-.sources-link {
-  margin: 0.8em 0 0;
-  font-family: var(--font-ui);
-  font-size: 0.82em;
-  font-weight: 600;
-  color: var(--forest);
-}
 
 /* Fade at the bottom of a page in the book: hints that the page scrolls, and keeps text off the folio. */
 .jpage--book::after {

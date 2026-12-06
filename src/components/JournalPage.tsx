@@ -7,7 +7,6 @@ import { LeafSprig } from './Ornaments.tsx'
 type Props = {
   page: JournalPageData
   decorative?: boolean
-  onOpenSources?: () => void
   /** 'book' = fixed-size page that scrolls inside; 'flow' = reading view. */
   mode?: 'book' | 'flow'
 }
@@ -22,7 +21,7 @@ const PHOTO_CLASSES: Record<JournalPageData['layout'], string[]> = {
   'closing-collage': ['anchor', 'support', 'support'],
 }
 
-export function JournalPage({ page, decorative, onOpenSources, mode = 'book' }: Props) {
+export function JournalPage({ page, decorative, mode = 'book' }: Props) {
   const headingId = `${decorative ? 'leaf-' : ''}${mode}-h-${page.slug}`
   const classes = PHOTO_CLASSES[page.layout]
 
@@ -89,14 +88,6 @@ export function JournalPage({ page, decorative, onOpenSources, mode = 'book' }: 
           <p className="field-note">
             <LeafSprig />
             <Copy text={page.fieldNote} />
-          </p>
-        )}
-
-        {page.layout === 'closing-collage' && onOpenSources && !decorative && (
-          <p className="sources-link">
-            <button type="button" className="text-button" onClick={onOpenSources}>
-              Sources &amp; Credits
-            </button>
           </p>
         )}
 

@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { JournalBook } from './components/JournalBook.tsx'
 import { LightboxProvider } from './components/PhotoLightbox.tsx'
 import { ReadingView } from './components/ReadingView.tsx'
-import { SourcesDialog } from './components/SourcesDialog.tsx'
 import { LeafSprig } from './components/Ornaments.tsx'
 
 type Mode = 'book' | 'read'
@@ -22,14 +21,6 @@ export default function App() {
       return !a
     })
   }
-  const sourcesRef = useRef<HTMLDialogElement>(null)
-  const sourcesTrigger = useRef<HTMLElement | null>(null)
-
-  const openSources = useCallback(() => {
-    sourcesTrigger.current = document.activeElement as HTMLElement | null
-    sourcesRef.current?.showModal()
-  }, [])
-
   const switchMode = (next: Mode) => {
     setMode(next)
     localStorage.setItem(STORAGE_KEY, next)
@@ -56,23 +47,17 @@ export default function App() {
       </header>
 
       <main id="journal" tabIndex={-1}>
-        {mode === 'book' ? <JournalBook onOpenSources={openSources} animate={animate} /> : <ReadingView onOpenSources={openSources} />}
+        {mode === 'book' ? <JournalBook animate={animate} /> : <ReadingView />}
       </main>
 
       <footer className="site-footer">
         <p>
           A HUME 100 photo journal · University of the Philippines Los Baños ·{' '}
-          <button type="button" className="text-button" onClick={openSources}>
-            Sources &amp; Credits
-          </button>{' '}
-          ·{' '}
           <button type="button" className="text-button" onClick={toggleMotion}>
             Page animation: {animate ? 'on' : 'off'}
           </button>
         </p>
       </footer>
-
-      <SourcesDialog ref={sourcesRef} onClose={() => sourcesTrigger.current?.focus()} />
     </LightboxProvider>
   )
 }

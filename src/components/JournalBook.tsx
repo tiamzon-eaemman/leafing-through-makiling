@@ -34,7 +34,7 @@ const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t 
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
 
-export function JournalBook({ onOpenSources, animate }: { onOpenSources: () => void; animate: boolean }) {
+export function JournalBook({ animate }: { animate: boolean }) {
   const wide = useMediaQuery('(min-width: 960px) and (min-height: 560px)')
 
   // `page` is where the reader asked to be (from the URL); `shownPage` is what the
@@ -324,7 +324,7 @@ export function JournalBook({ onOpenSources, animate }: { onOpenSources: () => v
     if (slot === null) return <div className="slot-empty" />
     if (slot === 0) return <CoverPage decorative={decorative} />
     if (slot === BACK) return <BackEndpaper onBackToCover={() => goToPage(0)} decorative={decorative} />
-    return <JournalPage page={pages[slot - 1]} decorative={decorative} onOpenSources={onOpenSources} />
+    return <JournalPage page={pages[slot - 1]} decorative={decorative} />
   }
 
   const paperClass = (slot: Slot) => (slot === 0 ? 'is-cover' : slot === BACK ? 'is-endpaper' : slot === null ? 'is-empty' : 'is-page')

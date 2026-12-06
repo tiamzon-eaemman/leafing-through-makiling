@@ -55,7 +55,6 @@ needs to change.
 - **Takeaways.** Each takeaway page has a `lesson` block: `label` (Takeaway 01–03), `theme`
   (our idea), `module` (exact module title) and `concept` (what the module teaches, paraphrased).
   Our interpretation goes in `paragraphs`, kept separate from the course concept.
-- **Sources & credits** are the `sources` and `credits` lists at the bottom of the file.
 
 ### Changing photos
 
@@ -81,7 +80,6 @@ src/
     PhotoFrame.tsx       framed photo with responsive srcset
     PhotoLightbox.tsx    accessible photo viewer (native <dialog>)
     ReadingView.tsx      single-column reading mode
-    SourcesDialog.tsx    Sources & Credits panel
   data/journal.ts        ← all content
   styles/                base, book and page styles
 scripts/                 photo processing and content check

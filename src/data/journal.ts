@@ -1,4 +1,4 @@
-import type { CoverData, JournalPageData, Photo, SourceNote, Text } from './types.ts'
+import type { CoverData, JournalPageData, Photo, Text } from './types.ts'
 
 /*
  * ─────────────────────────────────────────────────────────────────────────────
@@ -345,52 +345,6 @@ export const pages: JournalPageData[] = [
     },
     fieldNote: '12:43 p.m. — last photo of the day',
   },
-]
-
-/** Compact source notes shown in the Sources & Credits panel. Never paste whole modules here. */
-export const sources: SourceNote[] = [
-  {
-    label: 'Favorites and closing',
-    detail:
-      'HUME 100 Module 1, Lecture 1.3 "Ecology": naturalist sketching (slides 39–40), uniqueness of Philippine biodiversity (slide 32), and ecosystem services (slide 34).',
-  },
-  {
-    label: 'Takeaway 01',
-    detail:
-      'HUME 100 Module 2, Lecture 2.2 "Environmental System": the man-built environment (slide 33) and the behavioral environment (slides 38–39).',
-  },
-  {
-    label: 'Takeaway 02',
-    detail:
-      'HUME 100 Module 1, Lecture 1.3 "Ecology", slide 34: ecosystem services (provisioning, regulating, supporting, cultural), after the Millennium Ecosystem Assessment (2005).',
-  },
-  {
-    label: 'Takeaway 03',
-    detail:
-      'HUME 100 Module 2, Lecture 2.1 "Human System": adaptation through response, control and manipulation. Lecture 2.4 "Interaction System": structural and functional coping (slide 27) and regulatory adjustments (slide 41).',
-  },
-  {
-    label: 'Garden facts',
-    detail:
-      'Interpretive signs at the Makiling Botanical Garden, photographed during the visit: Philippinensis Row, Medinilla Garden, Molawin Creek and Molave Forest.',
-  },
-]
-
-export const credits: SourceNote[] = [
-  { label: 'Words and journal', detail: 'Edgar Alan Emmanuel B. Tiamzon III' },
-  {
-    label: 'Photographs',
-    detail: { pending: 'Who took the photos. The phone photos (IMG_…) and the Messenger photos of the two of you may be by different people.' },
-  },
-  { label: 'Appearing in photos', detail: { pending: 'Name of the friend who appears with you, as they agreed to be credited (or "a classmate")' } },
-  {
-    label: 'AI assistance',
-    detail: {
-      pending:
-        'Disclosure, following HUME 100 rules on AI use. Suggested: "Website built and first drafts of the text prepared with Claude Code; content reviewed and revised by me."',
-    },
-  },
-  { label: 'Place', detail: 'Makiling Botanical Garden, Mount Makiling Forest Reserve, University of the Philippines Los Baños.' },
 ]
 
 export const TOTAL_PAGES = pages.length

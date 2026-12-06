@@ -1,7 +1,7 @@
 // Lists every unfinished { pending } item in the journal content.
 // Exits with an error while any remain, so we can't submit with placeholders by accident.
 // Usage: npm run check:content
-import { cover, pages, sources, credits } from '../src/data/journal.ts'
+import { cover, pages } from '../src/data/journal.ts'
 
 const found: string[] = []
 const visit = (value: unknown, path: string) => {
@@ -12,8 +12,6 @@ const visit = (value: unknown, path: string) => {
 }
 visit(cover, 'cover')
 pages.forEach((p) => visit(p, `page ${p.number}`))
-visit(sources, 'sources')
-visit(credits, 'credits')
 const missingPhotos = [cover.photo, ...pages.flatMap((p) => p.photos)].filter((p) => !p.file).length
 
 if (found.length || missingPhotos) {

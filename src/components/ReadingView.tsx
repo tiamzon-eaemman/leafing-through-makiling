@@ -3,7 +3,7 @@ import { CoverPage } from './CoverPage.tsx'
 import { JournalPage } from './JournalPage.tsx'
 
 /** All eight pages in one scrolling column: same content and order as the book, no animation. */
-export function ReadingView({ onOpenSources }: { onOpenSources: () => void }) {
+export function ReadingView() {
   return (
     <div className="reading">
       <div className="reading__cover paper is-cover">
@@ -11,7 +11,7 @@ export function ReadingView({ onOpenSources }: { onOpenSources: () => void }) {
       </div>
       {pages.map((p) => (
         <div key={p.slug} id={`read-${p.slug}`} className="reading__page paper is-page">
-          <JournalPage page={p} mode="flow" onOpenSources={onOpenSources} />
+          <JournalPage page={p} mode="flow" />
         </div>
       ))}
     </div>

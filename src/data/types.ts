@@ -80,4 +80,3 @@ export type CoverData = {
   photo: Photo
 }
 
-export type SourceNote = { label: string; detail: Text }
