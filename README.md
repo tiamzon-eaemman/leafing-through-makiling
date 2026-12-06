@@ -10,16 +10,19 @@ Modules 2.1–2.3.
 ## Features
 
 - **A real book.** Two-page spreads on wide screens, one page at a time on phones; same eight pages
-  in the same order everywhere. Pages turn with a lightweight CSS 3D fold.
+  in the same order everywhere. Pages sized to fill the screen. Grab any page and drag it: the
+  leaf follows your mouse or finger with light and shadow, and finishes or falls back when you
+  let go. Buttons and keys play the same turn on their own.
 - **Navigation that never makes you guess.** Previous / Next buttons, clickable page corners,
   chapter bookmarks (Cover, Highlights, Takeaways, Closing), keyboard (← → PageUp PageDown Home End),
-  touch swipe, and deep links (`#cover`, `#page-1` … `#page-7`) that work with browser Back/Forward.
+  drag or swipe, and deep links (`#cover`, `#page-1` … `#page-7`) that work with browser Back/Forward.
   The last page offers **Back to cover** instead of looping.
 - **Accessible.** Page changes are announced to screen readers; turning-page copies are inert;
   focus is kept or restored; photo viewer and Sources dialog close with Escape and return focus;
   44 px touch targets; contrast checked against WCAG AA.
-- **Reduced motion.** With *prefers-reduced-motion*, pages switch with a short fade instead of
-  turning. A **Reading view** shows every page in one scrolling column.
+- **Motion switch.** *Page animation: on/off* in the footer (remembered) turns every animation
+  off; pages then switch with a short fade. A **Reading view** shows every page in one scrolling
+  column.
 - **Private by construction.** Web copies of photos are re-encoded with all EXIF/GPS metadata
   removed; originals never enter the repository. Fonts are self-hosted (no third-party requests).
 

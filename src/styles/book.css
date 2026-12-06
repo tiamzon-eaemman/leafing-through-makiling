@@ -1,50 +1,41 @@
 /* ── Reader layout ───────────────────────────────────────────── */
 
+/* Page size is measured in JS from the space the stage has (see pageSize in JournalBook). */
 .reader {
-  flex: 1;
+  flex: 1 1 0;
+  min-height: 420px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0 0.75rem;
-  /* Page size. Spread: two pages side by side; single: one page. */
-  --chrome: 262px;
-  --page-w: min(calc((100svh - var(--chrome)) * 0.72), calc((100vw - 80px) / 2), 640px);
-  --page-h: calc(var(--page-w) / 0.72);
-}
-
-@media not ((min-width: 960px) and (min-height: 560px)) {
-  .reader {
-    --chrome: 236px;
-    --page-w: min(calc(100vw - 20px), 600px);
-    --page-h: max(calc(100svh - var(--chrome)), 460px);
-    gap: 0.5rem;
-  }
+  gap: 0.4rem;
+  padding: 0 0.5rem 0.2rem;
+  --page-w: min(42vw, 560px);
+  --page-h: calc(var(--page-w) / 0.74);
 }
 
 /* ── Bookmarks (chapter index) ───────────────────────────────── */
 
 .bookmarks ul {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 0.35rem;
+  gap: 0.3rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .bookmark {
   position: relative;
-  min-height: 38px;
-  padding: 0.4rem 0.95rem 0.5rem;
+  min-height: 40px;
+  padding: 0.4rem 0.8rem 0.5rem;
   border: 0;
   border-radius: 6px 6px 2px 2px;
   background: rgba(245, 240, 228, 0.12);
   color: var(--parchment);
   font-family: var(--font-ui);
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.03em;
+  white-space: nowrap;
   cursor: pointer;
   transition: background 0.2s, transform 0.2s;
 }
@@ -54,46 +45,87 @@
 .bookmark[aria-current='true'] {
   background: var(--ochre);
   color: #1e1a12;
-  transform: translateY(-2px);
 }
-.bookmark[aria-current='true']::after {
-  content: '';
+
+/* On wide screens the bookmarks are index tabs sticking out of the book's right edge. */
+.book .bookmarks {
   position: absolute;
-  left: 50%;
-  bottom: -6px;
-  width: 12px;
-  height: 12px;
+  top: 7%;
+  left: 100%;
+  z-index: 1;
+}
+.book .bookmarks ul {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+.book .bookmark {
+  min-width: 118px;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem 0.5rem 1.1rem;
+  border-radius: 0 10px 10px 0;
+  text-align: left;
+  font-size: 0.86rem;
+  background: #3d5a47;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+  transform: translateX(-10px);
+}
+.book .bookmark:nth-child(1) {
+  background: #3d5a47;
+}
+.book li:nth-child(2) .bookmark {
+  background: #4a6a52;
+}
+.book li:nth-child(3) .bookmark {
+  background: #56765c;
+}
+.book li:nth-child(4) .bookmark {
+  background: #627f62;
+}
+.book .bookmark:hover {
+  transform: translateX(-4px);
+}
+.book .bookmark[aria-current='true'] {
   background: var(--ochre);
-  transform: translateX(-50%) rotate(45deg);
-  border-radius: 2px;
-  z-index: -1;
+  color: #1e1a12;
+  transform: translateX(0);
 }
 
 /* ── Stage and book ──────────────────────────────────────────── */
 
 .stage {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
   display: grid;
   place-items: center;
   width: 100%;
-  perspective: 2600px;
+  perspective: 3200px;
   touch-action: pan-y;
   overflow: hidden;
-  padding: 10px 0 14px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.book--single {
+  perspective: 1800px;
 }
 
 .book {
+  --closed: 0;
   position: relative;
   width: calc(var(--page-w) * 2);
   height: var(--page-h);
   transform-style: preserve-3d;
-  transition: transform 0.6s cubic-bezier(0.3, 0.1, 0.2, 1);
+  /* Closed on the cover: the cover sits in the middle; it slides open as the cover turns. */
+  transform: translateX(calc(var(--page-w) * -0.5 * var(--closed)));
+  cursor: grab;
+}
+.book.is-dragging {
+  cursor: grabbing;
 }
 .book--single {
   width: var(--page-w);
-}
-/* Closed on the cover: shift the book so the cover sits in the middle. */
-.book--spread.is-closed {
-  transform: translateX(calc(var(--page-w) * -0.5));
+  transform: none;
 }
 
 .book__base {
@@ -185,7 +217,7 @@
 }
 
 /* Spine between the two pages */
-.book--spread:not(.is-closed) .book__base::after {
+.book--spread .book__base::after {
   content: '';
   position: absolute;
   top: -6px;
@@ -197,6 +229,7 @@
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
   z-index: 3;
   pointer-events: none;
+  opacity: calc(1 - var(--closed));
 }
 
 .slot-empty {
@@ -204,64 +237,27 @@
 }
 
 /* ── Turning leaf ────────────────────────────────────────────── */
+/* JS sets --p (0 = flat on the right, 1 = flat on the left) and --lift (sin πp) every frame. */
 
 .leaf {
+  --p: 0;
+  --lift: 0;
   position: absolute;
   top: 0;
   height: 100%;
-  width: 50%;
   z-index: 10;
   transform-style: preserve-3d;
-  animation-timing-function: cubic-bezier(0.42, 0.05, 0.28, 1);
-  animation-fill-mode: forwards;
+  transform-origin: left center;
+  transform: rotateY(calc(var(--p) * -180deg));
   will-change: transform;
 }
-.leaf--fwd {
+.leaf--spread {
   left: 50%;
-  transform-origin: left center;
-  animation-name: turn-forward;
+  width: 50%;
 }
-.leaf--back {
-  left: 0;
-  transform-origin: right center;
-  animation-name: turn-back;
-}
-.leaf--single-out,
-.leaf--single-in {
+.leaf--single {
   left: 0;
   width: 100%;
-  transform-origin: left center;
-}
-.leaf--single-out {
-  animation-name: turn-forward;
-}
-.leaf--single-in {
-  animation-name: turn-in;
-}
-
-@keyframes turn-forward {
-  from {
-    transform: rotateY(0deg);
-  }
-  to {
-    transform: rotateY(-180deg);
-  }
-}
-@keyframes turn-back {
-  from {
-    transform: rotateY(0deg);
-  }
-  to {
-    transform: rotateY(180deg);
-  }
-}
-@keyframes turn-in {
-  from {
-    transform: rotateY(-180deg);
-  }
-  to {
-    transform: rotateY(0deg);
-  }
 }
 
 .leaf__face {
@@ -271,6 +267,7 @@
   -webkit-backface-visibility: hidden;
   overflow: hidden;
   width: 100%;
+  box-shadow: 0 0 calc(var(--lift) * 50px) rgba(0, 0, 0, calc(var(--lift) * 0.35));
 }
 .leaf__back {
   transform: rotateY(180deg);
@@ -283,53 +280,28 @@
   right: auto;
   width: 100%;
 }
-/* Light and shadow sweeping across the curling page */
+/* Light across the lifting paper: darker near the spine, a soft sheen toward the free edge. */
 .leaf__face::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 20;
   pointer-events: none;
-  animation: leaf-shade var(--turn, 760ms) ease-in-out forwards;
+  background: linear-gradient(
+    to right,
+    rgba(40, 28, 18, calc(var(--lift) * 0.32)),
+    rgba(255, 255, 255, calc(var(--lift) * 0.14)) 55%,
+    rgba(40, 28, 18, calc(var(--lift) * 0.12))
+  );
 }
-@keyframes leaf-shade {
-  0% {
-    background: linear-gradient(to left, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0));
-  }
-  50% {
-    background: linear-gradient(to left, rgba(0, 0, 0, 0.28), rgba(255, 255, 255, 0.12) 60%, rgba(0, 0, 0, 0.08));
-  }
-  100% {
-    background: linear-gradient(to left, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0));
-  }
+.leaf__back::before {
+  background: linear-gradient(
+    to left,
+    rgba(40, 28, 18, calc(var(--lift) * 0.32)),
+    rgba(255, 255, 255, calc(var(--lift) * 0.12)) 55%,
+    rgba(40, 28, 18, calc(var(--lift) * 0.1))
+  );
 }
-/* Shadow cast on the page underneath while turning */
-.leaf--fwd::after,
-.leaf--back::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 40%;
-  pointer-events: none;
-  animation: cast-shadow var(--turn, 760ms) ease-in-out forwards;
-}
-.leaf--fwd::after {
-  left: 0;
-}
-.leaf--back::after {
-  right: 0;
-}
-@keyframes cast-shadow {
-  0%,
-  100% {
-    box-shadow: none;
-  }
-  50% {
-    box-shadow: 0 0 60px 20px rgba(0, 0, 0, 0.25);
-  }
-}
-
 /* ── Page corners (click to turn) ────────────────────────────── */
 
 .corner {
@@ -382,9 +354,7 @@
 .corner--prev:focus-visible span {
   border-width: 40px 0 0 40px;
 }
-.book--spread.is-closed .corner--next span {
-  border-color: transparent transparent #c9b98f transparent;
-}
+
 .book--single .corner--prev {
   left: 0;
 }
@@ -432,6 +402,9 @@
 }
 .indicator {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   margin: 0;
   text-align: center;
   color: var(--parchment);
@@ -439,6 +412,12 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   white-space: nowrap;
+}
+.indicator__hint {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(245, 240, 228, 0.7);
 }
 
 @media (max-width: 420px) {
@@ -468,9 +447,9 @@
 .cover {
   position: relative;
   height: 100%;
-  overflow: hidden auto;
-  border: 1.5px solid rgba(181, 139, 83, 0.55);
+  overflow: hidden;
   margin: 0;
+  border: 1.5px solid rgba(181, 139, 83, 0.55);
   outline: 1px solid rgba(181, 139, 83, 0.25);
   outline-offset: -10px;
   border-radius: inherit;
@@ -491,29 +470,37 @@
   bottom: 10px;
   right: 10px;
 }
+/* Everything on the cover is sized from the cover itself, so it always fits without scrolling. */
 .cover__inner {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: 100%;
-  padding: min(7cqi, 4.5cqh) 9cqi min(6cqi, 4cqh);
+  justify-content: space-between;
+  height: 100%;
+  padding: 6cqh 9cqi 5cqh;
   text-align: center;
+}
+.cover__head,
+.cover__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 .cover__course {
   margin: 0;
   font-family: var(--font-ui);
-  font-size: clamp(0.68rem, 2.4cqi, 0.85rem);
+  font-size: clamp(0.66rem, min(2.4cqi, 1.7cqh), 0.95rem);
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: #d6b07a;
 }
 .cover__title {
-  margin: 0.3em 0 0.2em;
+  margin: 0.25em 0 0.2em;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.9rem, min(10.5cqi, 7.4cqh), 4.4rem);
+  font-size: clamp(1.8rem, min(13cqi, 8.4cqh), 6rem);
   line-height: 0.92;
   letter-spacing: -0.01em;
   font-variation-settings: 'SOFT' 100, 'WONK' 1;
@@ -530,58 +517,77 @@
   margin: 0.08em 0;
 }
 .cover__subtitle {
-  margin: 0 0 1.1em;
+  margin: 0;
   max-width: 30ch;
-  font-size: clamp(0.82rem, 3.2cqi, 1.05rem);
+  font-size: clamp(0.8rem, min(3.4cqi, 2.4cqh), 1.25rem);
   line-height: 1.4;
   color: rgba(245, 240, 228, 0.88);
 }
 .cover__photo {
-  width: clamp(110px, min(42cqi, 23cqh), 300px);
-  margin: 0 0 0.7em;
+  flex: 0 1 auto;
+  width: min(60cqi, 30cqh);
+  margin: 1.5cqh 0;
   transform: rotate(-2deg);
 }
 .cover__tagline {
-  margin: 0 0 0.9em;
+  margin: 0 0 0.5em;
   font-family: var(--font-hand);
-  font-size: clamp(1.15rem, 5cqi, 1.7rem);
+  font-size: clamp(1.1rem, min(5.4cqi, 3.8cqh), 2.1rem);
   color: #d6b07a;
 }
 .cover__meta {
   font-family: var(--font-ui);
-  font-size: clamp(0.72rem, 2.6cqi, 0.88rem);
-  line-height: 1.45;
+  font-size: clamp(0.72rem, min(2.7cqi, 1.9cqh), 1rem);
+  line-height: 1.5;
   color: rgba(245, 240, 228, 0.86);
 }
 .cover__meta p {
   margin: 0;
+}
+.cover__author {
+  font-weight: 700;
+  color: var(--parchment);
 }
 .cover__meta .pending {
   color: #f3e3c5;
   background: rgba(181, 139, 83, 0.18);
 }
 .cover__open {
-  margin-top: auto;
-  margin-bottom: 0.2em;
-  min-height: 46px;
-  padding: 0.65rem 1.5rem;
-  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: 1em;
+  min-height: 48px;
+  padding: 0.55em 0.65em 0.55em 1.4em;
+  border: 1.5px solid #d6b07a;
   border-radius: 999px;
-  background: var(--ochre);
-  color: #1e1a12;
+  background: rgba(24, 42, 32, 0.55);
+  color: var(--parchment);
   font-family: var(--font-ui);
-  font-weight: 800;
-  font-size: 0.92rem;
+  font-weight: 700;
+  font-size: clamp(0.85rem, min(3cqi, 2.1cqh), 1.05rem);
   letter-spacing: 0.02em;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-  transition: transform 0.2s;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.cover__open-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.1em;
+  height: 2.1em;
+  border-radius: 50%;
+  background: #d6b07a;
+  color: var(--forest-deep);
+  transition: transform 0.25s ease;
 }
 .cover__open:hover {
-  transform: translateY(-2px);
+  background: #d6b07a;
+  color: var(--forest-deep);
 }
-.cover__meta + .cover__open {
-  margin-top: 1.2em;
+.cover__open:hover .cover__open-arrow {
+  background: var(--forest-deep);
+  color: #d6b07a;
+  transform: translateX(3px);
 }
 
 /* Inside back cover */
@@ -619,11 +625,6 @@
   color: var(--ochre-deep);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .book {
-    transition: none;
-  }
-}
 
 /* The cover photo's caption lives in the lightbox; keep the cover itself uncluttered. */
 .cover__photo .photo__caption {
@@ -631,10 +632,6 @@
 }
 
 @media (max-width: 520px) {
-  .bookmarks ul {
-    flex-wrap: nowrap;
-    gap: 0.25rem;
-  }
   .bookmark {
     padding: 0.35rem 0.6rem 0.45rem;
     font-size: 0.74rem;

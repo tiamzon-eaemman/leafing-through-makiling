@@ -4,6 +4,7 @@ type Props = {
   wide: boolean
   currentView: number
   label: string
+  hint?: string
   atStart: boolean
   atEnd: boolean
   onPrev: () => void
@@ -34,14 +35,15 @@ export function Bookmarks({ wide, currentView, onGoTo }: Pick<Props, 'wide' | 'c
   )
 }
 
-export function PageControls({ label, atStart, atEnd, onPrev, onNext, onGoTo }: Omit<Props, 'wide' | 'currentView'>) {
+export function PageControls({ label, hint, atStart, atEnd, onPrev, onNext, onGoTo }: Omit<Props, 'wide' | 'currentView'>) {
   return (
     <div className="controls" role="group" aria-label="Page controls">
       <button type="button" className="control" onClick={onPrev} disabled={atStart}>
         <span aria-hidden="true">←</span> Previous
       </button>
       <p className="indicator" aria-hidden="true">
-        {label}
+        <span className="indicator__label">{label}</span>
+        {hint && <span className="indicator__hint">{hint}</span>}
       </p>
       {atEnd ? (
         <button type="button" className="control control--primary" onClick={() => onGoTo(0)}>
@@ -49,7 +51,7 @@ export function PageControls({ label, atStart, atEnd, onPrev, onNext, onGoTo }: 
         </button>
       ) : (
         <button type="button" className="control control--primary" onClick={onNext}>
-          {atStart ? 'Open journal' : 'Next'} <span aria-hidden="true">→</span>
+          Next <span aria-hidden="true">→</span>
         </button>
       )}
     </div>

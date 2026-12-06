@@ -33,7 +33,7 @@ export const cover: CoverData = {
   title: 'Leafing Through Makiling',
   subtitle: 'A HUME 100 Photo Journal from the Makiling Botanic Gardens',
   tagline: 'Turning pages, finding perspectives.',
-  authors: { pending: 'Your name as it should appear on the cover' },
+  authors: 'Edgar Alan Emmanuel B. Tiamzon III',
   course: 'HUME 100 · Section X2',
   institution: 'University of the Philippines Los Baños',
   date: '25 November 2026',
@@ -360,7 +360,7 @@ export const sources: SourceNote[] = [
 ]
 
 export const credits: SourceNote[] = [
-  { label: 'Words and journal', detail: { pending: 'Your name' } },
+  { label: 'Words and journal', detail: 'Edgar Alan Emmanuel B. Tiamzon III' },
   {
     label: 'Photographs',
     detail: { pending: 'Who took the photos. The phone photos (IMG_…) and the Messenger photos of the two of you may be by different people.' },

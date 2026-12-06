@@ -9,23 +9,30 @@ export function CoverPage({ onOpen, decorative }: { onOpen?: () => void; decorat
       <FernCorner className="fern--tl" />
       <FernCorner className="fern--br" />
       <div className="cover__inner">
+        <div className="cover__head">
         <p className="cover__course">{cover.course}</p>
         <h1 id={decorative ? undefined : 'cover-title'} className="cover__title" tabIndex={-1} data-page-heading>
           <span>Leafing</span> <span className="cover__through">Through</span> <span>Makiling</span>
         </h1>
         <p className="cover__subtitle">{cover.subtitle}</p>
+        </div>
         <PhotoFrame photo={cover.photo} className="cover__photo" slotLabel="Cover photo" decorative={decorative} sizes="(min-width: 960px) 26vw, 70vw" />
+        <div className="cover__foot">
         <p className="cover__tagline">{cover.tagline}</p>
         <div className="cover__meta">
-          <Copy as="p" text={cover.authors} />
+          <Copy as="p" className="cover__author" text={cover.authors} />
           <p>{cover.institution}</p>
           <Copy as="p" text={cover.date} />
         </div>
         {onOpen && !decorative && (
           <button type="button" className="cover__open" onClick={onOpen}>
-            Open journal <span aria-hidden="true">→</span>
+            Open the journal
+            <span className="cover__open-arrow" aria-hidden="true">
+              →
+            </span>
           </button>
         )}
+        </div>
       </div>
     </article>
   )

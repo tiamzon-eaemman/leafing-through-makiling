@@ -3,7 +3,7 @@
 .jpage {
   position: relative;
   height: 100%;
-  font-size: clamp(13.5px, 3.25cqi, 17.5px);
+  font-size: clamp(13.5px, 3.25cqi, 19px);
   line-height: 1.55;
   color: var(--ink);
 }

@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { JournalBook } from './components/JournalBook.tsx'
 import { LightboxProvider } from './components/PhotoLightbox.tsx'
 import { ReadingView } from './components/ReadingView.tsx'
@@ -7,9 +7,21 @@ import { LeafSprig } from './components/Ornaments.tsx'
 
 type Mode = 'book' | 'read'
 const STORAGE_KEY = 'ltm-view'
+const MOTION_KEY = 'ltm-motion'
 
 export default function App() {
   const [mode, setMode] = useState<Mode>(() => (localStorage.getItem(STORAGE_KEY) === 'read' ? 'read' : 'book'))
+  // Page-turn animation is on unless the reader switches it off (the switch is in the footer).
+  const [animate, setAnimate] = useState(() => localStorage.getItem(MOTION_KEY) !== 'off')
+  useEffect(() => {
+    document.documentElement.classList.toggle('motion-off', !animate)
+  }, [animate])
+  const toggleMotion = () => {
+    setAnimate((a) => {
+      localStorage.setItem(MOTION_KEY, a ? 'off' : 'on')
+      return !a
+    })
+  }
   const sourcesRef = useRef<HTMLDialogElement>(null)
   const sourcesTrigger = useRef<HTMLElement | null>(null)
 
@@ -28,7 +40,7 @@ export default function App() {
       <a className="skip-link" href="#journal">
         Skip to the journal
       </a>
-      <header className="site-header">
+      <header className={`site-header ${mode === 'book' ? 'site-header--book' : ''}`}>
         <p className="site-title">
           <LeafSprig />
           <span>Leafing Through Makiling</span>
@@ -44,7 +56,7 @@ export default function App() {
       </header>
 
       <main id="journal" tabIndex={-1}>
-        {mode === 'book' ? <JournalBook onOpenSources={openSources} /> : <ReadingView onOpenSources={openSources} />}
+        {mode === 'book' ? <JournalBook onOpenSources={openSources} animate={animate} /> : <ReadingView onOpenSources={openSources} />}
       </main>
 
       <footer className="site-footer">
@@ -52,6 +64,10 @@ export default function App() {
           A HUME 100 photo journal · University of the Philippines Los Baños ·{' '}
           <button type="button" className="text-button" onClick={openSources}>
             Sources &amp; Credits
+          </button>{' '}
+          ·{' '}
+          <button type="button" className="text-button" onClick={toggleMotion}>
+            Page animation: {animate ? 'on' : 'off'}
           </button>
         </p>
       </footer>
