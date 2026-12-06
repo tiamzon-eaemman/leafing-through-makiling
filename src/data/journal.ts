@@ -163,7 +163,7 @@ export const pages: JournalPageData[] = [
     ],
     paragraphs: [
       'The Medinilla Garden sign says five Philippine Medinilla species grow here, including the critically endangered kapa-kapa, first found in Mount Makiling and now on the new 10-peso coin.',
-      'I appreciated how much there was to learn from seemingly ordinary plants. Knowing the kapa-kapa is on our coin made me value our native flora more, and it made me look closer at the small plants people usually walk past. Learning that the kapa-kapa is critically endangered also made the garden's work feel more urgent: some of these plants are here because people chose to protect them.',
+      'I appreciated how much there was to learn from seemingly ordinary plants. Knowing the kapa-kapa is on our coin made me value our native flora more, and it made me look closer at the small plants people usually walk past. Learning that the kapa-kapa is critically endangered also made the garden’s work feel more urgent: some of these plants are here because people chose to protect them.',
     ],
     classLink: {
       source: 'Lecture 1.3, Ecology',
