@@ -121,7 +121,7 @@ export const pages: JournalPageData[] = [
       ),
     ],
     paragraphs: [
-      'Molawin Creek stood out to me because of how peaceful it felt compared to the busy campus. I took more photos here than anywhere else, trying to capture the flowing water and the arrangement of the rocks. It was a chance to slow down and enjoy my surroundings without thinking about academic work.',
+      'Molawin Creek stood out to me because of how peaceful it felt compared to the busy campus. I took more photos here than anywhere else, trying to capture the flowing water and the arrangement of the rocks. It was a chance to slow down and enjoy my surroundings without thinking about academic work. It reminded me that a place does not have to be far away to give me a break; this one has been part of our campus all along.',
     ],
     classLink: {
       source: 'Lecture 1.3, Ecology',
@@ -163,7 +163,7 @@ export const pages: JournalPageData[] = [
     ],
     paragraphs: [
       'The Medinilla Garden sign says five Philippine Medinilla species grow here, including the critically endangered kapa-kapa, first found in Mount Makiling and now on the new 10-peso coin.',
-      'I appreciated how much there was to learn from seemingly ordinary plants. Knowing the kapa-kapa is on our coin made me value our native flora more, and it made me look closer at the small plants people usually walk past.',
+      'I appreciated how much there was to learn from seemingly ordinary plants. Knowing the kapa-kapa is on our coin made me value our native flora more, and it made me look closer at the small plants people usually walk past. Learning that the kapa-kapa is critically endangered also made the garden's work feel more urgent: some of these plants are here because people chose to protect them.',
     ],
     classLink: {
       source: 'Lecture 1.3, Ecology',
