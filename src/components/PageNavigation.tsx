@@ -51,7 +51,7 @@ export function PageControls({ label, hint, atStart, atEnd, onPrev, onNext, onGo
         </button>
       ) : (
         <button type="button" className="control control--primary" onClick={onNext}>
-          Next <span aria-hidden="true">→</span>
+          {atStart ? 'Open the journal' : 'Next'} <span aria-hidden="true">→</span>
         </button>
       )}
     </div>

@@ -322,7 +322,7 @@ export function JournalBook({ onOpenSources, animate }: { onOpenSources: () => v
 
   const renderSlot = (slot: Slot, decorative = false) => {
     if (slot === null) return <div className="slot-empty" />
-    if (slot === 0) return <CoverPage onOpen={() => goToPage(1)} decorative={decorative} />
+    if (slot === 0) return <CoverPage decorative={decorative} />
     if (slot === BACK) return <BackEndpaper onBackToCover={() => goToPage(0)} decorative={decorative} />
     return <JournalPage page={pages[slot - 1]} decorative={decorative} onOpenSources={onOpenSources} />
   }
@@ -392,7 +392,7 @@ export function JournalBook({ onOpenSources, animate }: { onOpenSources: () => v
 
       <PageControls
         label={viewLabel(currentView, wide)}
-        hint={atStart ? (wide ? 'Drag the page or press →' : 'Swipe or drag the page') : undefined}
+        hint={atStart ? (wide ? 'Drag the page or press →' : 'Swipe to turn') : undefined}
         atStart={atStart}
         atEnd={atEnd}
         onPrev={prev}

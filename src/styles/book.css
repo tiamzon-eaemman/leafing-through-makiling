@@ -385,6 +385,9 @@
   cursor: pointer;
   transition: background 0.2s;
 }
+.control {
+  white-space: nowrap;
+}
 .control:hover:not(:disabled) {
   background: rgba(245, 240, 228, 0.12);
 }
@@ -470,15 +473,17 @@
   bottom: 10px;
   right: 10px;
 }
-/* Everything on the cover is sized from the cover itself, so it always fits without scrolling. */
+/* Three bands (title, photo, byline) sized from the cover itself, so it always fits.
+   Units: cqh = 1% of the cover's height, cqi = 1% of its width. */
 .cover__inner {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
+  gap: 3cqh;
   height: 100%;
-  padding: 6cqh 9cqi 5cqh;
+  padding: 8cqh 11cqi 7cqh;
   text-align: center;
 }
 .cover__head,
@@ -488,20 +493,20 @@
   align-items: center;
 }
 .cover__course {
-  margin: 0;
+  margin: 0 0 2.6cqh;
   font-family: var(--font-ui);
-  font-size: clamp(0.66rem, min(2.4cqi, 1.7cqh), 0.95rem);
+  font-size: clamp(0.62rem, min(2.2cqi, 1.6cqh), 0.85rem);
   font-weight: 700;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: #d6b07a;
 }
 .cover__title {
-  margin: 0.25em 0 0.2em;
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.8rem, min(13cqi, 8.4cqh), 6rem);
-  line-height: 0.92;
+  font-size: clamp(1.7rem, min(13cqi, 7.8cqh), 5.6rem);
+  line-height: 0.95;
   letter-spacing: -0.01em;
   font-variation-settings: 'SOFT' 100, 'WONK' 1;
   outline: none;
@@ -512,82 +517,59 @@
 .cover__through {
   font-style: italic;
   font-weight: 400;
-  font-size: 0.55em;
+  font-size: 0.5em;
   color: var(--fern);
-  margin: 0.08em 0;
+  margin: 0.15em 0 0.1em;
+}
+.cover__rule {
+  display: block;
+  width: 12cqi;
+  height: 2px;
+  margin: 2.4cqh 0 2cqh;
+  border-radius: 2px;
+  background: #d6b07a;
+  opacity: 0.8;
 }
 .cover__subtitle {
   margin: 0;
-  max-width: 30ch;
-  font-size: clamp(0.8rem, min(3.4cqi, 2.4cqh), 1.25rem);
-  line-height: 1.4;
-  color: rgba(245, 240, 228, 0.88);
+  max-width: 32ch;
+  font-style: italic;
+  font-size: clamp(0.76rem, min(3cqi, 2cqh), 1.1rem);
+  line-height: 1.45;
+  color: rgba(245, 240, 228, 0.85);
 }
 .cover__photo {
   flex: 0 1 auto;
-  width: min(60cqi, 30cqh);
-  margin: 1.5cqh 0;
-  transform: rotate(-2deg);
+  width: min(52cqi, 26cqh);
+  margin: 0;
+  transform: rotate(-2.5deg);
 }
 .cover__tagline {
-  margin: 0 0 0.5em;
+  margin: 0 0 1.8cqh;
   font-family: var(--font-hand);
-  font-size: clamp(1.1rem, min(5.4cqi, 3.8cqh), 2.1rem);
+  font-size: clamp(1.05rem, min(5cqi, 3.2cqh), 1.9rem);
+  line-height: 1.1;
   color: #d6b07a;
-}
-.cover__meta {
-  font-family: var(--font-ui);
-  font-size: clamp(0.72rem, min(2.7cqi, 1.9cqh), 1rem);
-  line-height: 1.5;
-  color: rgba(245, 240, 228, 0.86);
-}
-.cover__meta p {
-  margin: 0;
 }
 .cover__author {
-  font-weight: 700;
-  color: var(--parchment);
-}
-.cover__meta .pending {
-  color: #f3e3c5;
-  background: rgba(181, 139, 83, 0.18);
-}
-.cover__open {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
-  margin-top: 1em;
-  min-height: 48px;
-  padding: 0.55em 0.65em 0.55em 1.4em;
-  border: 1.5px solid #d6b07a;
-  border-radius: 999px;
-  background: rgba(24, 42, 32, 0.55);
-  color: var(--parchment);
+  margin: 0 0 0.5cqh;
   font-family: var(--font-ui);
   font-weight: 700;
-  font-size: clamp(0.85rem, min(3cqi, 2.1cqh), 1.05rem);
+  font-size: clamp(0.74rem, min(2.8cqi, 1.9cqh), 1.02rem);
   letter-spacing: 0.02em;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  color: var(--parchment);
 }
-.cover__open-arrow {
-  display: grid;
-  place-items: center;
-  width: 2.1em;
-  height: 2.1em;
-  border-radius: 50%;
-  background: #d6b07a;
-  color: var(--forest-deep);
-  transition: transform 0.25s ease;
+.cover__meta {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: clamp(0.66rem, min(2.3cqi, 1.6cqh), 0.88rem);
+  line-height: 1.5;
+  color: rgba(245, 240, 228, 0.75);
 }
-.cover__open:hover {
-  background: #d6b07a;
-  color: var(--forest-deep);
-}
-.cover__open:hover .cover__open-arrow {
-  background: var(--forest-deep);
-  color: #d6b07a;
-  transform: translateX(3px);
+.cover__meta .pending,
+.cover__foot .pending {
+  color: #f3e3c5;
+  background: rgba(181, 139, 83, 0.18);
 }
 
 /* Inside back cover */

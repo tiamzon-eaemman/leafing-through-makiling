@@ -367,3 +367,7 @@ html.motion-off *::after {
 .view-toggle button {
   white-space: nowrap;
 }
+
+.nowrap {
+  white-space: nowrap;
+}
