@@ -72,11 +72,18 @@ export function JournalPage({ page, decorative, onOpenSources, mode = 'book' }: 
         )}
 
         <div className="jpage__prose">
-          {page.lesson && <p className="prose-label">What we made of it</p>}
+          {page.lesson && <p className="prose-label">What I made of it</p>}
           {page.paragraphs.map((p, i) => (
             <Copy key={i} as="p" text={p} />
           ))}
         </div>
+
+        {page.classLink && (
+          <aside className="class-link" aria-label="Link to class">
+            <p className="class-link__label">From class · {page.classLink.source}</p>
+            <p>{page.classLink.note}</p>
+          </aside>
+        )}
 
         {page.fieldNote && (
           <p className="field-note">

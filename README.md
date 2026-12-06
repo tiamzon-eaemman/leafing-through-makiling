@@ -1,11 +1,11 @@
 # Leafing Through Makiling
 
-*A HUME 100 Photo Journal from the Makiling Botanic Gardens. Turning pages, finding perspectives.*
+*A HUME 100 Photo Journal from the Makiling Botanical Garden. Turning pages, finding perspectives.*
 
 An interactive photo journal for a HUME 100 experiential learning activity at the
 University of the Philippines Los Baños. It reads like a field notebook: a cover and seven photo
 pages that turn like paper, with two favorite highlights and three takeaways tied to HUME 100
-Modules 2.1–2.3.
+lectures 1.3, 2.1, 2.2 and 2.4.
 
 ## Features
 
@@ -104,8 +104,8 @@ commit, and push (or run `npx vercel --prod`).
 
 ## Credits
 
-Course concepts are paraphrased from HUME 100 Module 2.1–2.3 lecture slides ("Nature & Scope of
-Human Ecology"); module files are not included. Plant and place facts come from the interpretive
-signs at the Makiling Botanic Gardens, as photographed during the visit. Photographs are by the
+Course concepts are paraphrased from HUME 100 lecture slides (Lectures 1.3, 2.1, 2.2 and 2.4);
+module files are not included. Plant and place facts come from the interpretive
+signs at the Makiling Botanical Garden, as photographed during the visit. Photographs are by the
 author and companions, used with permission. Built with React, TypeScript and Vite, with help from
 Claude Code.

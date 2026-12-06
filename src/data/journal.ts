@@ -31,7 +31,7 @@ function ph(
 
 export const cover: CoverData = {
   title: 'Leafing Through Makiling',
-  subtitle: 'A HUME 100 Photo Journal from the Makiling Botanic Gardens',
+  subtitle: 'A HUME 100 Photo Journal from the Makiling Botanical Garden',
   tagline: 'Turning pages, finding perspectives.',
   authors: 'Edgar Alan Emmanuel B. Tiamzon III',
   course: 'HUME 100 · Section X2',
@@ -41,7 +41,7 @@ export const cover: CoverData = {
     'cover-canopy',
     MSG_43,
     [4, 5],
-    'A dirt path running under a tall, sunlit forest canopy at the Makiling Botanic Gardens.',
+    'A dirt path running under a tall, sunlit forest canopy at the Makiling Botanical Garden.',
     'The path in, under the canopy.',
     '50% 60%',
   ),
@@ -60,15 +60,15 @@ export const pages: JournalPageData[] = [
         'arrival-sign',
         MSG_TALL,
         [4, 5],
-        'Two students in navy shirts wave beside the stone "Makiling Botanic Gardens" sign at the entrance.',
-        'At the gate. The stone sign says Makiling Botanic Gardens, so that is the name this journal uses.',
+        'Two students in navy shirts wave beside the stone entrance sign of the Makiling Botanical Garden.',
+        'At the gate of the Makiling Botanical Garden.',
         '50% 62%',
       ),
       ph(
         'arrival-tickets',
         MSG_43,
         [1, 1],
-        'A hand holding entrance tickets printed "Mount Makiling Forest Reserve, ASEAN Heritage Park, Makiling Botanic Gardens".',
+        'A hand holding entrance tickets printed with "Mount Makiling Forest Reserve, ASEAN Heritage Park" and the garden\'s name.',
         'Entrance tickets: the garden sits inside the Mount Makiling Forest Reserve, an ASEAN Heritage Park.',
         '50% 45%',
       ),
@@ -82,8 +82,8 @@ export const pages: JournalPageData[] = [
       ),
     ],
     paragraphs: [
-      'On 25 November 2026 I spent the late morning at the Makiling Botanic Gardens, inside the Mount Makiling Forest Reserve on the UPLB campus. I went as part of our HUME 100 experiential learning activity, to look at a real environment with the ideas from class in mind.',
-      'I kept my record in photographs. A picture holds the things I noticed in the moment, including details I would never have written down. Going back through them afterward is what let me connect what I saw on the trail with what we discussed in Modules 2.1 to 2.3.',
+      'On 25 November 2026 I spent the late morning at the Makiling Botanical Garden, inside the Mount Makiling Forest Reserve on the UPLB campus, for our HUME 100 experiential learning activity.',
+      'I kept my record in photographs. Going back through them afterward is what let me connect what I saw on the trail with what we discussed in class.',
     ],
     fieldNote: '11:41 a.m. — first stop, the map',
   },
@@ -121,9 +121,12 @@ export const pages: JournalPageData[] = [
       ),
     ],
     paragraphs: [
-      'Molawin Creek was my favorite stop. The water ran shallow and fast between grey boulders, some covered in moss, and in the middle of it someone had balanced a little stack of stones that somehow held against the current.',
-      { pending: 'Why this was a favorite for you, in your own words (2–3 sentences). For example: what you felt or noticed standing there, or what it reminded you of.' },
+      'Molawin Creek stood out to me because of how peaceful it felt compared to the busy campus. I took more photos here than anywhere else, trying to capture the flowing water and the arrangement of the rocks. It was a chance to slow down and enjoy my surroundings without thinking about academic work.',
     ],
+    classLink: {
+      source: 'Lecture 1.3, Ecology',
+      note: 'Naturalist sketching asks us to observe one small piece of nature closely and photograph its details. Without planning it, that is what I did here.',
+    },
   },
   {
     number: 3,
@@ -159,9 +162,13 @@ export const pages: JournalPageData[] = [
       ),
     ],
     paragraphs: [
-      'My other favorites were small. The Medinilla Garden sign explains that five of the Philippines’ Medinilla species grow in the garden, including the critically endangered kapa-kapa, which was first found in the Mount Makiling Forest Reserve and now appears on the new 10-peso coin. Closer to the ground were pink-veined leaves spread through the grass and a plant with red flowers at the foot of a tree.',
-      { pending: 'Why these small things became favorites for you (2–3 sentences). For example: did you know about the kapa-kapa and the coin before? What made you stop and photograph the plants on the ground?' },
+      'The Medinilla Garden sign says five Philippine Medinilla species grow here, including the critically endangered kapa-kapa, first found in Mount Makiling and now on the new 10-peso coin.',
+      'I appreciated how much there was to learn from seemingly ordinary plants. Knowing the kapa-kapa is on our coin made me value our native flora more, and it made me look closer at the small plants people usually walk past.',
     ],
+    classLink: {
+      source: 'Lecture 1.3, Ecology',
+      note: 'Many Philippine species, flora included, are found nowhere else. The kapa-kapa is one I can now name.',
+    },
   },
   {
     number: 4,
@@ -199,12 +206,12 @@ export const pages: JournalPageData[] = [
     lesson: {
       label: 'Takeaway 01',
       theme: 'A garden is nature that people have decided to keep',
-      module: 'Module 2.2, Nature & Scope of Human Ecology: the environment, man-built and behavioral environments',
+      module: 'Lecture 2.2, Environmental System (Module 2)',
       concept:
         'The man-built environment is the natural environment transformed as people adapt it to their needs, and the behavioral environment (values, attitudes, customs) shapes the decisions behind that transformation.',
     },
     paragraphs: [
-      'Almost every tree along Philippinensis Row had a small metal tag with its common name, scientific name and family, and a signpost further on pointed to the Dipterocarps, the Palmetum, the Bambusetum and Flora Medica. At first I read the place as wild forest. The labels told me otherwise: someone had chosen what to plant, where, and what visitors should learn from it. Module 2.2 calls this the man-built environment, shaped by the values in the behavioral environment. Here the need being served was not food or shelter but education and conservation. I now look at parks and campuses and ask who decided what grows there, and why.',
+      'Almost every tree along Philippinensis Row had a metal tag with its name and family, and a signpost pointed to the Dipterocarps, Palmetum, Bambusetum and Flora Medica. I first read the place as wild forest, but the labels showed that someone had chosen what to plant and what visitors should learn. That is the man-built environment, shaped by the values of the behavioral environment, here serving education and conservation. Now I look at parks and campuses and ask who decided what grows there, and why.',
     ],
   },
   {
@@ -235,12 +242,12 @@ export const pages: JournalPageData[] = [
     lesson: {
       label: 'Takeaway 02',
       theme: 'Counting the benefits I never paid for',
-      module: 'Module 2.3, Nature & Scope of Human Ecology: human–environment interactions',
+      module: 'Lecture 1.3, Ecology (Module 1)',
       concept:
         'The Millennium Ecosystem Assessment (2005) sorts the benefits people get from ecosystems into provisioning, regulating, cultural and supporting services, all tied to human well-being.',
     },
     paragraphs: [
-      'The sign at Molawin Creek says the creek is part of a Mount Makiling watershed that supplies water to communities in Laguna, drains into Laguna Lake, and is home to crustaceans, insects and birds. Later on the same walk we passed a picnic area set under the trees. Seeing the two so close together made the ecosystem services framework from Module 2.3 concrete for me. One stretch of forest provides water (provisioning), keeps habitats going for other species (supporting), and gives people somewhere to rest and look around (cultural). I used to think of a "service" as something a person does for you. This visit made me count the ones nature gives without being asked.',
+      'The Molawin Creek sign says the creek is part of a Mount Makiling watershed that supplies water to communities in Laguna and is home to crustaceans, insects and birds. Further along the walk was a picnic area under the trees. Together they made ecosystem services concrete: one stretch of forest provides water (provisioning), keeps habitats going (supporting), and gives people a place to rest (cultural). I now notice the services nature gives without being asked.',
     ],
   },
   {
@@ -256,7 +263,7 @@ export const pages: JournalPageData[] = [
         MSG_43,
         [4, 5],
         'Two students holding black umbrellas stand in front of the garden map shelter.',
-        'Umbrellas out at the map. Module 2.1 uses this exact example for how humans respond.',
+        'Umbrellas out at the map when it rained.',
         '50% 55%',
       ),
       ph(
@@ -279,12 +286,12 @@ export const pages: JournalPageData[] = [
     lesson: {
       label: 'Takeaway 03',
       theme: 'Small adjustments are how people live with a place',
-      module: 'Module 2.1, Nature & Scope of Human Ecology: the human system',
+      module: 'Lecture 2.1, Human System, and Lecture 2.4, Interaction System (Module 2)',
       concept:
-        'Humans can survive in very different environments because they adapt, respond, control and manipulate their surroundings; the module’s example of responding is using an umbrella when it rains.',
+        'Humans adapt to their environment by responding to it, controlling it and manipulating it. People cope structurally, by changing the things around them, or functionally, by changing how they behave.',
     },
     paragraphs: [
-      'It rained during part of the visit, and the photos show how we dealt with it: umbrellas open at the garden map, wet paths, and on the way back from the creek a flight of steep concrete steps where a hand on the step felt safer than trusting your shoes. Module 2.1 describes humans as able to adapt, respond, control and manipulate their environment, and its example of responding is the umbrella in the rain. I found all of these in miniature, down to the handrail someone installed so visitors could reach the water safely. It made me notice how much of daily life is quiet adjustment to a place.',
+      'It rained during part of the visit. The photos show how we dealt with it: umbrellas out at the garden map, and steep, wet steps with a handrail on the way back from the creek. The umbrellas were a change in our own behavior; the handrail is a change built into the place so visitors can reach the water safely. Both are ways of adapting, and they made me notice how much of daily life is quiet adjustment to a place.',
     ],
   },
   {
@@ -329,9 +336,13 @@ export const pages: JournalPageData[] = [
       ),
     ],
     paragraphs: [
-      'Taken together, the three takeaways describe one relationship from three sides. The garden is a place people deliberately shaped and labelled (Module 2.2), it gives back water, habitat and rest whether we notice or not (Module 2.3), and visiting it meant constantly adjusting ourselves to it, from umbrellas to handrails (Module 2.1).',
-      { pending: 'Your final reflection (2–3 sentences): what you are taking away from the visit for yourself. Review the drafted text on every page too, and change anything that does not sound like you.' },
+      'Together, the three takeaways show one relationship from three sides: people shaped the garden, it gives back water, habitat and rest, and visiting it meant adjusting to it.',
+      'Studying at UPLB, I am surrounded by nature but rarely take time to appreciate it because of my daily routine. This visit made me more observant and helped me see the value of the environment beyond its looks. To anyone visiting, I would say: take your time, notice the small details, and let nature teach you beyond the classroom.',
     ],
+    classLink: {
+      source: 'Lecture 1.3, Ecology',
+      note: 'Of the four kinds of ecosystem services, beauty is only one cultural service. Learning from nature is another.',
+    },
     fieldNote: '12:43 p.m. — last photo of the day',
   },
 ]
@@ -339,23 +350,29 @@ export const pages: JournalPageData[] = [
 /** Compact source notes shown in the Sources & Credits panel. Never paste whole modules here. */
 export const sources: SourceNote[] = [
   {
+    label: 'Favorites and closing',
+    detail:
+      'HUME 100 Module 1, Lecture 1.3 "Ecology": naturalist sketching (slides 39–40), uniqueness of Philippine biodiversity (slide 32), and ecosystem services (slide 34).',
+  },
+  {
     label: 'Takeaway 01',
     detail:
-      'HUME 100 Module 2.2, "Nature & Scope of Human Ecology": the environment; the man-built and behavioral environments. Lecture slides by Danica Jae B. Sagun, Department of Human and Family Development Studies.',
+      'HUME 100 Module 2, Lecture 2.2 "Environmental System": the man-built environment (slide 33) and the behavioral environment (slides 38–39).',
   },
   {
     label: 'Takeaway 02',
     detail:
-      'HUME 100 Module 2.3, "Nature & Scope of Human Ecology": human–environment interactions, including the Millennium Ecosystem Assessment (2005) framework for ecosystem services.',
+      'HUME 100 Module 1, Lecture 1.3 "Ecology", slide 34: ecosystem services (provisioning, regulating, supporting, cultural), after the Millennium Ecosystem Assessment (2005).',
   },
   {
     label: 'Takeaway 03',
-    detail: 'HUME 100 Module 2.1, "Nature & Scope of Human Ecology": the human system (adaptation, response, control, manipulation).',
+    detail:
+      'HUME 100 Module 2, Lecture 2.1 "Human System": adaptation through response, control and manipulation. Lecture 2.4 "Interaction System": structural and functional coping (slide 27) and regulatory adjustments (slide 41).',
   },
   {
     label: 'Garden facts',
     detail:
-      'Interpretive signs at the Makiling Botanic Gardens photographed during the visit: Philippinensis Row, Medinilla Garden, Molawin Creek and Molave Forest.',
+      'Interpretive signs at the Makiling Botanical Garden, photographed during the visit: Philippinensis Row, Medinilla Garden, Molawin Creek and Molave Forest.',
   },
 ]
 
@@ -373,7 +390,7 @@ export const credits: SourceNote[] = [
         'Disclosure, following HUME 100 rules on AI use. Suggested: "Website built and first drafts of the text prepared with Claude Code; content reviewed and revised by me."',
     },
   },
-  { label: 'Place', detail: 'Makiling Botanic Gardens, Mount Makiling Forest Reserve, University of the Philippines Los Baños.' },
+  { label: 'Place', detail: 'Makiling Botanical Garden, Mount Makiling Forest Reserve, University of the Philippines Los Baños.' },
 ]
 
 export const TOTAL_PAGES = pages.length

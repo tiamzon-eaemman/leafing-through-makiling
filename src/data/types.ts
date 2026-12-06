@@ -64,6 +64,8 @@ export type JournalPageData = {
   photos: Photo[]
   lesson?: Lesson
   paragraphs: Text[]
+  /** A short link from a favorite or the closing to a lecture (cited in full under Sources). */
+  classLink?: { source: string; note: string }
   fieldNote?: Text
 }
 

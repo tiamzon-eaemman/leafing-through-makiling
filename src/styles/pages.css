@@ -82,6 +82,28 @@
   color: var(--moss-text);
 }
 
+.class-link {
+  margin: 0.7em 0 0;
+  padding: 0.55em 0.8em 0.6em;
+  border-left: 3px solid var(--ochre);
+  border-radius: 0 6px 6px 0;
+  background: rgba(140, 155, 121, 0.14);
+}
+.class-link p {
+  margin: 0;
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+.class-link .class-link__label {
+  margin-bottom: 0.2em;
+  font-family: var(--font-ui);
+  font-size: 0.66em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--moss-text);
+}
+
 .field-note {
   display: flex;
   align-items: center;
