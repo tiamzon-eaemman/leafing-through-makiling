@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import type { JournalPageData } from '../data/types.ts'
 import { TOTAL_PAGES } from '../data/journal.ts'
 import { Copy } from './Copy.tsx'
@@ -25,9 +26,36 @@ export function JournalPage({ page, decorative, mode = 'book' }: Props) {
   const headingId = `${decorative ? 'leaf-' : ''}${mode}-h-${page.slug}`
   const classes = PHOTO_CLASSES[page.layout]
 
+  // In the book a page can hold more than fits: show a cue until the reader reaches the end.
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const [moreBelow, setMoreBelow] = useState(false)
+  useEffect(() => {
+    const el = scrollRef.current
+    if (!el || mode !== 'book' || decorative) return
+    const check = () => setMoreBelow(el.scrollHeight - el.scrollTop - el.clientHeight > 40)
+    check()
+    el.addEventListener('scroll', check, { passive: true })
+    const ro = new ResizeObserver(check)
+    ro.observe(el)
+    if (el.firstElementChild) ro.observe(el.firstElementChild)
+    return () => {
+      el.removeEventListener('scroll', check)
+      ro.disconnect()
+    }
+  }, [mode, decorative])
+  const scrollDown = () => {
+    const el = scrollRef.current
+    el?.scrollBy({ top: el.clientHeight * 0.75, behavior: 'smooth' })
+  }
+
   return (
     <article className={`jpage layout-${page.layout} jpage--${mode}`} aria-labelledby={headingId}>
-      <div className="jpage__scroll">
+      {moreBelow && (
+        <button type="button" className="more-below" onClick={scrollDown}>
+          {page.lesson || page.number === 1 ? 'Scroll to keep reading' : 'Scroll for my reflection'} <span aria-hidden="true">↓</span>
+        </button>
+      )}
+      <div className="jpage__scroll" ref={scrollRef}>
         <header className="jpage__head">
           <p className="kicker">{page.kicker}</p>
           <h2 id={headingId} tabIndex={-1} data-page-heading>

@@ -83,7 +83,7 @@ export const pages: JournalPageData[] = [
     ],
     paragraphs: [
       'Early this December, I spent a late morning at the Makiling Botanical Garden, inside the Mount Makiling Forest Reserve on the UPLB campus, for our HUME 100 experiential learning activity.',
-      'I kept my record in photographs. Going back through them afterward is what let me connect what I saw on the trail with what we discussed in class.',
+      'I kept my record in photographs. Going back through them afterward is what let me connect what I saw on the trail with what we discussed in class. The pages that follow hold my two favorite moments, three takeaways linked to our lectures, and a closing reflection.',
     ],
     fieldNote: '11:41 a.m. — first stop, the map',
   },
@@ -100,7 +100,7 @@ export const pages: JournalPageData[] = [
         PHONE,
         [4, 3],
         'Molawin Creek running shallow and brown over grey boulders, with trees and a small concrete structure on the bank.',
-        'Molawin Creek. I took more photos here than anywhere else in the garden.',
+        'Molawin Creek, running shallow and fast over grey boulders.',
         '50% 62%',
       ),
       ph(

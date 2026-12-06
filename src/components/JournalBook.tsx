@@ -324,7 +324,7 @@ export function JournalBook({ animate }: { animate: boolean }) {
     if (slot === null) return <div className="slot-empty" />
     if (slot === 0) return <CoverPage decorative={decorative} />
     if (slot === BACK) return <BackEndpaper onBackToCover={() => goToPage(0)} decorative={decorative} />
-    return <JournalPage page={pages[slot - 1]} decorative={decorative} />
+    return <JournalPage key={pages[slot - 1].slug} page={pages[slot - 1]} decorative={decorative} />
   }
 
   const paperClass = (slot: Slot) => (slot === 0 ? 'is-cover' : slot === BACK ? 'is-endpaper' : slot === null ? 'is-empty' : 'is-page')

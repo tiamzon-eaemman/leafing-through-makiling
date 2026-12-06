@@ -138,6 +138,47 @@
   pointer-events: none;
   border-radius: inherit;
 }
+.more-below {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 2.2em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 36px;
+  padding: 0.35em 0.95em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--parchment);
+  font-family: var(--font-ui);
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(24, 42, 32, 0.3);
+  transform: translateX(-50%);
+  cursor: pointer;
+  animation: nudge 2.4s ease-in-out infinite;
+}
+.more-below:hover {
+  background: var(--forest-deep);
+}
+@keyframes nudge {
+  0%,
+  70%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  80% {
+    transform: translateX(-50%) translateY(3px);
+  }
+  90% {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
 .jpage__foot {
   position: absolute;
   z-index: 1;
